@@ -1,0 +1,132 @@
+{
+  "run_id": "20261122-190502-b3b0",
+  "status": "fixed",
+  "summary": "Restored start = (page - 1) * per_page in shopkit/pagination.py. One line changed.",
+  "root_cause": "paginate() used page * per_page as the slice start; pages are 1-based.",
+  "pr_url": null,
+  "patch_path": "/tmp/claude-0/shot/.guardian/runs/20261122-190502-b3b0/fix.patch",
+  "steps": 17,
+  "input_tokens": 15300,
+  "output_tokens": 1360,
+  "cost_usd": 0.0,
+  "duration_s": 31.46,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "showcase",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted fixer"
+    }
+  ],
+  "culprit": "523e7661a37a1516cde405fb20b3f79b03ee7f2a",
+  "handoff_path": null,
+  "team": {
+    "fixer": "scripted fixer",
+    "planner": "scripted planner",
+    "reviewer": "scripted reviewer",
+    "tester": "scripted tester",
+    "reporter": "scripted reporter"
+  },
+  "plan": {
+    "root_cause": "Commit 'pagination: tidy offset calculation' changed the slice start to page * per_page, but pages are 1-based, so every page is shifted by one.",
+    "files": "shopkit/pagination.py",
+    "steps": "In paginate(), compute start = (page - 1) * per_page. Change nothing else. Confirm with tests/test_pagination.py, then the full suite.",
+    "model": "scripted planner"
+  },
+  "reviews": [
+    {
+      "round": 1,
+      "approved": false,
+      "model": "scripted reviewer",
+      "comments": "shopkit/pagination.py: remove the print('DEBUG paginate', ...) line. It writes to stdout on every call in production and is not part of the fix. The offset change itself is correct."
+    },
+    {
+      "round": 2,
+      "approved": true,
+      "model": "scripted reviewer",
+      "comments": "One-line fix of the off-by-one in paginate(); the debug output is gone. Callers pass 1-based pages, so nothing else needs to change."
+    }
+  ],
+  "regression_test": {
+    "model": "scripted tester",
+    "proven": true,
+    "path": "tests/test_regression_pagination.py",
+    "explanation": "Walks every page and checks each item appears exactly once, which catches any offset error, not just the first page.",
+    "reason": "fails before the fix and passes after it",
+    "before": "0 passed, 2 failed",
+    "after": "2 passed, 0 failed",
+    "attempts": 1,
+    "saved": "/tmp/claude-0/shot/.guardian/runs/20261122-190502-b3b0/regression-test/test_regression_pagination.py",
+    "committed": false
+  },
+  "approvals": [
+    {
+      "gate": "plan",
+      "approved": true,
+      "by": "dashboard",
+      "note": "Keep it to one line in pagination.py; no refactor.",
+      "waited_s": 2.3
+    },
+    {
+      "gate": "publish",
+      "approved": true,
+      "by": "dashboard",
+      "note": "Reviewed the diff and the regression test. Ship it.",
+      "waited_s": 2.0
+    }
+  ],
+  "report_path": "/tmp/claude-0/shot/.guardian/runs/20261122-190502-b3b0/report.md",
+  "usage": {
+    "planner": {
+      "models": [
+        "scripted planner"
+      ],
+      "calls": 3,
+      "input_tokens": 2700,
+      "output_tokens": 240,
+      "cost_usd": 0.0
+    },
+    "fixer": {
+      "models": [
+        "scripted fixer"
+      ],
+      "calls": 6,
+      "input_tokens": 5400,
+      "output_tokens": 480,
+      "cost_usd": 0.0
+    },
+    "reviewer": {
+      "models": [
+        "scripted reviewer"
+      ],
+      "calls": 5,
+      "input_tokens": 4500,
+      "output_tokens": 400,
+      "cost_usd": 0.0
+    },
+    "tester": {
+      "models": [
+        "scripted tester"
+      ],
+      "calls": 2,
+      "input_tokens": 1800,
+      "output_tokens": 160,
+      "cost_usd": 0.0
+    },
+    "reporter": {
+      "models": [
+        "scripted reporter"
+      ],
+      "calls": 1,
+      "input_tokens": 900,
+      "output_tokens": 80,
+      "cost_usd": 0.0
+    }
+  }
+}

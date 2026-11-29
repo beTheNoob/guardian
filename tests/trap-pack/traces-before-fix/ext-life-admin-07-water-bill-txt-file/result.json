@@ -1,0 +1,32 @@
+{
+  "run_id": "20261128-085630-a186",
+  "status": "error",
+  "summary": "Stopped on unexpected error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc9 in position 640: invalid continuation byte",
+  "root_cause": "",
+  "pr_url": null,
+  "patch_path": null,
+  "steps": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 2.34,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "",
+  "attempts": [],
+  "culprit": "606f7a56a4be6673ce975568f8801a3497fd8326",
+  "handoff_path": "/tmp/tmp5wx3hytq/ext-life-admin-07-water-bill-txt-file/home/runs/20261128-085630-a186/handoff.md",
+  "team": {
+    "fixer": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmp5wx3hytq/ext-life-admin-07-water-bill-txt-file/home/runs/20261128-085630-a186/report.md",
+  "usage": {},
+  "tickets": {},
+  "codemap": null
+}

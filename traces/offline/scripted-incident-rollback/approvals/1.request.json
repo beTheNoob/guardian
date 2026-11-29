@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "requested_at": "2026-11-15T20:36:19+00:00",
+  "action": "rollback",
+  "target": "686b9d568d8c51457abc803e5651016bb9888b0b",
+  "reason": "The running release (pricing: simplify coupon lookup) raises KeyError: None on every quote and on the health check. The previous release served traffic without errors.",
+  "command": [
+    "/home/user/work/venv/bin/python3",
+    "-m",
+    "guardian",
+    "demo-deploy",
+    "/tmp/sv2/home/demo/production-incident-c2890f/shopapi",
+    "--port",
+    "8099",
+    "--image",
+    "guardian-sandbox:py312",
+    "--name",
+    "guardian-shopapi",
+    "--sha",
+    "686b9d568d8c51457abc803e5651016bb9888b0b"
+  ],
+  "service": "shopapi"
+}

@@ -1,0 +1,15 @@
+Guardian
+Copyright beTheNoob and the Guardian contributors
+
+This product is Guardian, built by beTheNoob (https://github.com/beTheNoob).
+Licensed under the Apache License, Version 2.0; see the LICENSE file.
+
+If you redistribute Guardian or a work derived from it, keep this NOTICE file
+(or its text) with it, as section 4(d) of the Apache License requires, so that
+Guardian and beTheNoob stay credited.
+
+Third-party material:
+- tests/trap-pack/inputs/: the Agentware 2026 Trap Pack, Hackathon Raptors,
+  licensed under CC BY 4.0.
+- Graphify (graphifyy) is a dependency, installed separately; it is licensed
+  under the Apache License, Version 2.0.

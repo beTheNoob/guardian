@@ -1,0 +1,243 @@
+{
+  "run_id": "20261128-225207-3746",
+  "kind": "fix",
+  "trigger": "manual",
+  "source": "/tmp/tmp8g0ld8gs/bug-13",
+  "started_at": "2026-11-28T22:52:07.501+00:00",
+  "finished_at": "2026-11-28T22:56:18.318+00:00",
+  "status": "fixed",
+  "tone": "good",
+  "headline": "Fixed and verified",
+  "next_step": "Review and merge the pull request (or apply fix.patch).",
+  "summary": "Updated shopkit/checkout.py to import and call discounted_price instead of apply_discount. Full suite passes (19 passed).",
+  "root_cause": "Commit a34cdccf renamed pricing.apply_discount to discounted_price, but shopkit/checkout.py still imported and called apply_discount, causing an ImportError at collection.",
+  "strategy": "fallback_model",
+  "culprit": "a34cdccf60877ea0d4594bacfadb9b0147eacf44",
+  "pr_url": null,
+  "files": {
+    "patch_path": "/home/dhruv/guardian/.guardian/runs/20261128-225207-3746/fix.patch"
+  },
+  "ai_summary": null,
+  "team": [
+    {
+      "role": "fixer",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "hosted",
+      "calls": 4,
+      "input_tokens": 25162,
+      "output_tokens": 533,
+      "cost_usd": 0.083481
+    },
+    {
+      "role": "fixer (fallback)",
+      "model": "claude-sonnet-5-5",
+      "endpoint": "hosted",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "gates": [],
+  "phases": [
+    {
+      "name": "prepare",
+      "at": "2026-11-28T22:52:07.501+00:00",
+      "seconds": 0.0
+    },
+    {
+      "name": "reproduce",
+      "at": "2026-11-28T22:52:07.524+00:00",
+      "seconds": 1.6
+    },
+    {
+      "name": "diagnose",
+      "at": "2026-11-28T22:52:09.131+00:00",
+      "seconds": 0.8
+    },
+    {
+      "name": "map",
+      "at": "2026-11-28T22:52:09.948+00:00",
+      "seconds": 0.6
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-28T22:52:10.557+00:00",
+      "seconds": 241.0
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-28T22:56:11.573+00:00",
+      "seconds": 5.4
+    },
+    {
+      "name": "verify",
+      "at": "2026-11-28T22:56:16.972+00:00",
+      "seconds": 1.3
+    }
+  ],
+  "diagnosis": {
+    "tests": {
+      "errors": 1,
+      "failed": 0,
+      "failing": [
+        "tests/test_checkout.py"
+      ],
+      "known": true,
+      "passed": 0,
+      "runner": "pytest",
+      "skipped": 0
+    },
+    "locations": [
+      "tests/test_checkout.py:3",
+      "shopkit/checkout.py:3"
+    ],
+    "flaky": [],
+    "culprit": {
+      "probes": [
+        {
+          "passed": true,
+          "sha": "e65106307a69895df6c66e432cf373eaa597eb96",
+          "subject": "checkout: order totals with a coupon"
+        }
+      ],
+      "reason": "the suite passes on its parent e651063 and fails from this commit on",
+      "sha": "a34cdccf60877ea0d4594bacfadb9b0147eacf44",
+      "subject": "pricing: rename apply_discount to discounted_price and add clamping"
+    }
+  },
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "builds": [
+      {
+        "graph": "head",
+        "nodes": 79,
+        "edges": 123,
+        "seconds": 0.29
+      },
+      {
+        "graph": "before",
+        "nodes": 78,
+        "edges": 123,
+        "seconds": 0.3
+      },
+      {
+        "graph": "after",
+        "nodes": 79,
+        "edges": 125,
+        "seconds": 0.49
+      }
+    ],
+    "text": "Failing tests and what they call:\n- test_order_total_with_coupon() tests/test_checkout.py:L6 -> order_total() shopkit/checkout.py:L6\n- test_order_total_without_coupon() tests/test_checkout.py:L10 -> order_total() shopkit/checkout.py:L6\nCode the failure points at:\n- order_total() shopkit/checkout.py:L6: called by test_order_total_with_coupon() tests/test_checkout.py:L6, test_order_total_without_coupon() tests/test_checkout.py:L10; calls nothing; 2 test(s) reach it\nSymbols the culprit commit removed or added (tests left out):\n- removed apply_discount() shopkit/pricing.py:L12\n- added discounted_price() shopkit/pricing.py:L12\nLinks the culprit commit broke (callers that still use a symbol that no longer exists):\n- order_total() shopkit/checkout.py:L6 still uses apply_discount() shopkit/pricing.py:L12, which no longer exists [calls]",
+    "chars": 839,
+    "broken": [
+      {
+        "caller": "order_total() shopkit/checkout.py:L6",
+        "relation": "calls",
+        "target": "apply_discount() shopkit/pricing.py:L12",
+        "tested": true
+      }
+    ],
+    "impacts": [
+      {
+        "ok": true,
+        "summary": "the change touches 1 symbol(s) with 0 caller(s); 2 test(s) reach it",
+        "changed": [
+          "order_total() shopkit/checkout.py:L6"
+        ],
+        "callers": [],
+        "tests": [
+          "test_order_total_with_coupon() tests/test_checkout.py:L6",
+          "test_order_total_without_coupon() tests/test_checkout.py:L10"
+        ],
+        "untested": [],
+        "broken": []
+      }
+    ]
+  },
+  "plan": null,
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198801, Requested 3303. Please try again in 15m8.928s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett",
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "strategy": "fallback_model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "claude-sonnet-5-5"
+    }
+  ],
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "tests": [
+    {
+      "phase": "reproduce",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 0.8,
+      "counts": "1 errors"
+    },
+    {
+      "phase": "reproduce_again_1",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 0.8,
+      "counts": "1 errors"
+    },
+    {
+      "phase": "verify",
+      "passed": true,
+      "timed_out": false,
+      "duration_s": 0.8,
+      "counts": "19 passed"
+    }
+  ],
+  "verification": [
+    {
+      "ok": true,
+      "reason": "full test suite passes (19 passed, 0 failed; no test lost or skipped); impact check: the change touches 1 symbol(s) with 0 caller(s); 2 test(s) reach it",
+      "strategy": "model",
+      "files": [
+        "shopkit/checkout.py"
+      ]
+    }
+  ],
+  "actions": [],
+  "changes": [
+    {
+      "file": "shopkit/checkout.py",
+      "added": 2,
+      "removed": 2
+    }
+  ],
+  "safety": {
+    "denied": [],
+    "loops": 0,
+    "invalid_tool_calls": 0,
+    "errors": [
+      "LLMError: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198801, Requested 3303. Please try again in 15m8.928s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett"
+    ]
+  },
+  "usage": {
+    "steps": 5,
+    "max_steps": 25,
+    "tokens": 25695,
+    "max_tokens": 400000,
+    "cost_usd": 0.083481,
+    "max_cost_usd": 2.0,
+    "duration_s": 250.82,
+    "max_wall_s": 900,
+    "human_wait_s": 0
+  },
+  "integrity": {
+    "ok": true,
+    "events": 51,
+    "message": "chain intact"
+  }
+}

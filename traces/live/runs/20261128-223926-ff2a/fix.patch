@@ -1,0 +1,10 @@
+diff --git a/shopkit/text.py b/shopkit/text.py
+index c26e195..9a01bc0 100644
+--- a/shopkit/text.py
++++ b/shopkit/text.py
+@@ -14,4 +14,4 @@ def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
+     """Shorten text to at most `limit` characters including the ellipsis."""
+     if len(text) <= limit:
+         return text
+-    return text[:limit] + ellipsis
++    return text[: limit - len(ellipsis)] + ellipsis

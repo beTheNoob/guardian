@@ -1,0 +1,30 @@
+diff --git a/shopkit/checkout.py b/shopkit/checkout.py
+index dedbca1..b234b3b 100644
+--- a/shopkit/checkout.py
++++ b/shopkit/checkout.py
+@@ -1,9 +1,9 @@
+ from decimal import Decimal
+ 
+-from .pricing import apply_discount
++from .pricing import discounted_price
+ 
+ 
+ def order_total(lines: list[tuple[float, int]], coupon_percent: float = 0) -> Decimal:
+     """Sum of price * qty over the order lines, then the coupon applied once."""
+     subtotal = sum(price * qty for price, qty in lines)
+-    return apply_discount(subtotal, coupon_percent)
++    return discounted_price(subtotal, coupon_percent)
+diff --git a/shopkit/invoice.py b/shopkit/invoice.py
+index 9a47228..3812a74 100644
+--- a/shopkit/invoice.py
++++ b/shopkit/invoice.py
+@@ -1,7 +1,7 @@
+-from .pricing import apply_discount
++from .pricing import discounted_price
+ 
+ 
+ def invoice_line(description: str, price: float, qty: int, percent: float = 0) -> str:
+     """One printable invoice line, with the discount applied."""
+-    total = apply_discount(price * qty, percent)
++    total = discounted_price(price * qty, percent)
+     return f"{description} x{qty}: {total}"

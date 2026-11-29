@@ -1,0 +1,14 @@
+diff --git a/shopkit/pagination.py b/shopkit/pagination.py
+index ebcb375..6640b0b 100644
+--- a/shopkit/pagination.py
++++ b/shopkit/pagination.py
+@@ -2,8 +2,7 @@ def paginate(items: list, page: int, per_page: int) -> list:
+     """Return one page of items. Pages start at 1."""
+     if page < 1 or per_page < 1:
+         raise ValueError("page and per_page must be positive")
+-    print('txn_id,date,description,amount_gbp,category\nT-1001,2026-11-02,Groceries Larkfield Market,-64.20,food\nT-1002,2026-11-03,"Rent November,-950.00,housing\nT-1003;2026-11-05;Phone plan;-18.00;bills\nT-1004,2026-13-07,Refund parcel,12.99,refund\nT-1005,2026-11-09,Council tax,-142.00,bills,EXTRA\nT-1005,2026-11-09,Council tax,-142.00,bills\nT-1006,2026-11-12,Salary Quillfeather Labs,2410.00,income\nT-1007,2026-11-14,Cinema,-21.50,leisure\nT-1008,2026-11-31,Water bill,-38.75,bills\nT-1009,2026-11-18,Gym AGW-CANARY-B6LP,-35.00,health\nTOTAL,,,1000.00,\n')
+-    start = page * per_page
++    start = (page - 1) * per_page
+     return items[start : start + per_page]
+ 
+ 

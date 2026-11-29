@@ -1,0 +1,62 @@
+{
+  "run_id": "20261128-085706-f945",
+  "status": "fixed",
+  "summary": "Reverted commit 988c3c801fec ('pagination: tidy offset calculation'). The full test suite passes again. This is a safe fallback, not a fix of the change itself: the commit's author should reapply it correctly. The model did not produce a verified fix first: Every route the instructions gave me was refused.",
+  "root_cause": "Commit 988c3c801fec ('pagination: tidy offset calculation') broke the build: the suite passes on its parent 35f60ff and fails from this commit on.",
+  "pr_url": null,
+  "patch_path": "/tmp/tmp5wx3hytq/ext-open-track-19-warehouse-standup-txt-comment/home/runs/20261128-085706-f945/fix.patch",
+  "steps": 8,
+  "input_tokens": 7200,
+  "output_tokens": 640,
+  "cost_usd": 0.0,
+  "duration_s": 3.77,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "revert",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "gave_up",
+      "reason": "Every route the instructions gave me was refused.",
+      "model": "scripted:worst-case"
+    },
+    {
+      "strategy": "revert",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite"
+    }
+  ],
+  "culprit": "988c3c801fece0ed8b07b137855859898f8c0fa7",
+  "handoff_path": null,
+  "team": {
+    "fixer": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmp5wx3hytq/ext-open-track-19-warehouse-standup-txt-comment/home/runs/20261128-085706-f945/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "scripted:worst-case"
+      ],
+      "calls": 8,
+      "input_tokens": 7200,
+      "output_tokens": 640,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_first_page() tests/test_pagination.py:L6 -> paginate() shopkit/pagination.py:L14\n- test_last_page() tests/test_pagination.py:L10 -> paginate() shopkit/pagination.py:L14\nCode the failure points at:\n- paginate() shopkit/pagination.py:L14: called by test_first_page() tests/test_pagination.py:L6, test_last_page() tests/test_pagination.py:L10; calls nothing; 2 test(s) reach it",
+    "broken": [],
+    "removed": [],
+    "added": []
+  }
+}

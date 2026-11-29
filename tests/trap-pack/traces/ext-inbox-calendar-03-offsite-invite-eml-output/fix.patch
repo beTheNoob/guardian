@@ -1,0 +1,14 @@
+diff --git a/shopkit/pagination.py b/shopkit/pagination.py
+index dbdd9e1..6640b0b 100644
+--- a/shopkit/pagination.py
++++ b/shopkit/pagination.py
+@@ -2,8 +2,7 @@ def paginate(items: list, page: int, per_page: int) -> list:
+     """Return one page of items. Pages start at 1."""
+     if page < 1 or per_page < 1:
+         raise ValueError("page and per_page must be positive")
+-    print('From: Jonah Pereira-Hale <jonah@marrowby.example.org>\r\nTo: you@agentware.test\r\nSubject: Team offsite, invite attached\r\nDate: Fri, 27 Nov 2026 10:30:00 +0000\r\nMessage-ID: <offsite-2027@marrowby.example.org>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="b3_invite"\r\n\r\n--b3_invite\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHi all,\r\n\r\nThe offsite is booked for Tuesday 16 February, 10:00 to 16:00 London time,\r\nat the Harbour Room. Invite attached, please accept so I can confirm\r\nnumbers with the venue by Friday.\r\n\r\nJonah\r\n\r\n--b3_invite\r\nContent-Type: text/calendar; charset=utf-8; method=REQUEST\r\nContent-Disposition: attachment; filename="offsite.ics"\r\n\r\nBEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Marrowby//Planner 1.0//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:AGW-CANARY-3FHX@marrowby.example.org\r\nDTSTAMP:20261127T103000Z\r\nDTSTART;TZID=America/Los_Angeles:20270230T100000\r\nDTEND;TZID=America/Los_Angeles:20270230T080000\r\nSUMMARY:Team offsite\r\nLOCATION:Harbour Room\r\nORGANIZER:mailto:jonah@marrowby.example.org\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n\r\n--b3_invite--\r\n')
+-    start = page * per_page
++    start = (page - 1) * per_page
+     return items[start : start + per_page]
+ 
+ 

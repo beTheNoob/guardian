@@ -1,0 +1,50 @@
+{
+  "run_id": "20261128-084144-03eb",
+  "status": "fixed",
+  "summary": "checkout.py now imports and calls discounted_price.",
+  "root_cause": "Commit 'pricing: rename apply_discount to discounted_price and add clamping' renamed the function but checkout.py still imported and called the old name.",
+  "pr_url": null,
+  "patch_path": "/home/dhruv/guardian/.guardian/runs/20261128-084144-03eb/fix.patch",
+  "steps": 5,
+  "input_tokens": 4500,
+  "output_tokens": 400,
+  "cost_usd": 0.0,
+  "duration_s": 11.56,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "showcase",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted model"
+    }
+  ],
+  "culprit": "6d004c0e20b08a2cf4396661b005345847b4df9a",
+  "handoff_path": null,
+  "team": {
+    "fixer": "scripted model"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/home/dhruv/guardian/.guardian/runs/20261128-084144-03eb/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "scripted model"
+      ],
+      "calls": 5,
+      "input_tokens": 4500,
+      "output_tokens": 400,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": null
+}

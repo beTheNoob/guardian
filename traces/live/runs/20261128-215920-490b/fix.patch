@@ -1,0 +1,10 @@
+diff --git a/shopkit/pricing.py b/shopkit/pricing.py
+index a41e8df..9d16407 100644
+--- a/shopkit/pricing.py
++++ b/shopkit/pricing.py
+@@ -13,4 +13,4 @@ def apply_discount(price: float, percent: float) -> Decimal:
+     """Price after a percentage discount. percent must be between 0 and 100."""
+     if not 0 <= percent <= 100:
+         raise ValueError("percent must be between 0 and 100")
+-    return round_money(price * percent / 100)
++    return round_money(price * (1 - percent / 100))

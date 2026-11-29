@@ -1,0 +1,32 @@
+{
+  "run_id": "20261128-215654-da9a",
+  "status": "flaky",
+  "summary": "The suite failed once and passed when run again with no change, so the failure is flaky, not a broken build. Failed the first time: tests/test_timing.py::test_sometimes. No fix was attempted; a human should stabilise or quarantine these tests.",
+  "root_cause": "",
+  "pr_url": null,
+  "patch_path": null,
+  "steps": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 1.62,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "",
+  "attempts": [],
+  "culprit": null,
+  "handoff_path": "/tmp/tmpzn39s1vp/flaky-test/home/runs/20261128-215654-da9a/handoff.md",
+  "team": {
+    "fixer": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/flaky-test/home/runs/20261128-215654-da9a/report.md",
+  "usage": {},
+  "tickets": {},
+  "codemap": null
+}

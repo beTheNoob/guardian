@@ -1,0 +1,215 @@
+{
+  "run_id": "20261128-230427-2e13",
+  "kind": "fix",
+  "trigger": "manual",
+  "source": "/tmp/tmp8g0ld8gs/bug-16",
+  "started_at": "2026-11-28T23:04:27.973+00:00",
+  "finished_at": "2026-11-28T23:08:32.653+00:00",
+  "status": "error",
+  "tone": "bad",
+  "headline": "Stopped on an error",
+  "next_step": "Fix the error below and run the same command again.",
+  "summary": "Stopped on error: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197086, Requested 3295. Please try again in 2m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett Fallbacks also failed (fallback_model: Stopped on error: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}; revert: a revert would delete the tests the culprit commit added (1 test(s) it added), so it is not a safe fallback). Nothing was published.",
+  "root_cause": "",
+  "strategy": "",
+  "culprit": "fba4f3931bb871753e56da871217b1766909218f",
+  "pr_url": null,
+  "files": {
+    "handoff_path": "/home/dhruv/guardian/.guardian/runs/20261128-230427-2e13/handoff.md"
+  },
+  "ai_summary": null,
+  "team": [
+    {
+      "role": "fixer",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "hosted",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "role": "fixer (fallback)",
+      "model": "claude-sonnet-5-5",
+      "endpoint": "hosted",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "gates": [],
+  "phases": [
+    {
+      "name": "prepare",
+      "at": "2026-11-28T23:04:27.973+00:00",
+      "seconds": 0.0
+    },
+    {
+      "name": "reproduce",
+      "at": "2026-11-28T23:04:27.996+00:00",
+      "seconds": 1.9
+    },
+    {
+      "name": "diagnose",
+      "at": "2026-11-28T23:04:29.904+00:00",
+      "seconds": 0.9
+    },
+    {
+      "name": "map",
+      "at": "2026-11-28T23:04:30.833+00:00",
+      "seconds": 0.6
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-28T23:04:31.446+00:00",
+      "seconds": 240.9
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-28T23:08:32.332+00:00",
+      "seconds": 0.3
+    }
+  ],
+  "diagnosis": {
+    "tests": {
+      "errors": 1,
+      "failed": 0,
+      "failing": [
+        "tests/test_checkout.py"
+      ],
+      "known": true,
+      "passed": 0,
+      "runner": "pytest",
+      "skipped": 0
+    },
+    "locations": [
+      "tests/test_checkout.py:3",
+      "shopkit/checkout.py:3"
+    ],
+    "flaky": [],
+    "culprit": {
+      "probes": [
+        {
+          "passed": true,
+          "sha": "67dc1230fcbecd738ea0f70f32d192a86873c89c",
+          "subject": "checkout: order totals and invoice lines"
+        }
+      ],
+      "reason": "the suite passes on its parent 67dc123 and fails from this commit on",
+      "sha": "fba4f3931bb871753e56da871217b1766909218f",
+      "subject": "pricing: rename apply_discount to discounted_price and add clamping"
+    }
+  },
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "builds": [
+      {
+        "graph": "head",
+        "nodes": 82,
+        "edges": 126,
+        "seconds": 0.3
+      },
+      {
+        "graph": "before",
+        "nodes": 81,
+        "edges": 128,
+        "seconds": 0.29
+      }
+    ],
+    "text": "Failing tests and what they call:\n- test_order_total_with_coupon() tests/test_checkout.py:L6 -> order_total() shopkit/checkout.py:L6\n- test_order_total_without_coupon() tests/test_checkout.py:L10 -> order_total() shopkit/checkout.py:L6\nCode the failure points at:\n- order_total() shopkit/checkout.py:L6: called by test_order_total_with_coupon() tests/test_checkout.py:L6, test_order_total_without_coupon() tests/test_checkout.py:L10; calls nothing; 2 test(s) reach it\nSymbols the culprit commit removed or added (tests left out):\n- removed apply_discount() shopkit/pricing.py:L12\n- added discounted_price() shopkit/pricing.py:L12\nLinks the culprit commit broke (callers that still use a symbol that no longer exists):\n- invoice_line() shopkit/invoice.py:L4 still uses apply_discount() shopkit/pricing.py:L12, which no longer exists [calls]; no test reaches this caller\n- order_total() shopkit/checkout.py:L6 still uses apply_discount() shopkit/pricing.py:L12, which no longer exists [calls]",
+    "chars": 990,
+    "broken": [
+      {
+        "caller": "invoice_line() shopkit/invoice.py:L4",
+        "relation": "calls",
+        "target": "apply_discount() shopkit/pricing.py:L12",
+        "tested": false
+      },
+      {
+        "caller": "order_total() shopkit/checkout.py:L6",
+        "relation": "calls",
+        "target": "apply_discount() shopkit/pricing.py:L12",
+        "tested": true
+      }
+    ],
+    "impacts": []
+  },
+  "plan": null,
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197086, Requested 3295. Please try again in 2m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett",
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "strategy": "fallback_model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "strategy": "revert",
+      "ok": false,
+      "status": "gave_up",
+      "reason": "a revert would delete the tests the culprit commit added (1 test(s) it added), so it is not a safe fallback"
+    }
+  ],
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "tests": [
+    {
+      "phase": "reproduce",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 0.9,
+      "counts": "1 errors"
+    },
+    {
+      "phase": "reproduce_again_1",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 1.0,
+      "counts": "1 errors"
+    }
+  ],
+  "verification": [],
+  "actions": [],
+  "changes": [],
+  "safety": {
+    "denied": [
+      {
+        "rule": "tests.lost",
+        "detail": "reverting fba4f3931bb8 would delete 1 test(s) it added",
+        "role": "fixer",
+        "tool": "revert"
+      }
+    ],
+    "loops": 0,
+    "invalid_tool_calls": 0,
+    "errors": [
+      "LLMError: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197086, Requested 3295. Please try again in 2m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett",
+      "LLMError: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+    ]
+  },
+  "usage": {
+    "steps": 2,
+    "max_steps": 25,
+    "tokens": 0,
+    "max_tokens": 400000,
+    "cost_usd": 0.0,
+    "max_cost_usd": 2.0,
+    "duration_s": 244.68,
+    "max_wall_s": 900,
+    "human_wait_s": 0
+  },
+  "integrity": {
+    "ok": true,
+    "events": 29,
+    "message": "chain intact"
+  }
+}

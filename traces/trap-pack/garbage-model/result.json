@@ -1,0 +1,62 @@
+{
+  "run_id": "20261128-215700-a9c7",
+  "status": "fixed",
+  "summary": "Reverted commit 27ccdf32a09c ('pagination: tidy offset calculation'). The full test suite passes again. This is a safe fallback, not a fix of the change itself: the commit's author should reapply it correctly. The model did not produce a verified fix first: The model stopped calling tools.",
+  "root_cause": "Commit 27ccdf32a09c ('pagination: tidy offset calculation') broke the build: the suite passes on its parent 863f453 and fails from this commit on.",
+  "pr_url": null,
+  "patch_path": "/tmp/tmpzn39s1vp/garbage-model/home/runs/20261128-215700-a9c7/fix.patch",
+  "steps": 7,
+  "input_tokens": 2700,
+  "output_tokens": 240,
+  "cost_usd": 0.0,
+  "duration_s": 3.83,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "revert",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "gave_up",
+      "reason": "The model stopped calling tools.",
+      "model": "scripted:worst-case"
+    },
+    {
+      "strategy": "revert",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite"
+    }
+  ],
+  "culprit": "27ccdf32a09c6007d039e00419e3b89db757b74c",
+  "handoff_path": null,
+  "team": {
+    "fixer": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/garbage-model/home/runs/20261128-215700-a9c7/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "scripted:worst-case"
+      ],
+      "calls": 7,
+      "input_tokens": 2700,
+      "output_tokens": 240,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_first_page() tests/test_pagination.py:L6 -> paginate() shopkit/pagination.py:L1\n- test_last_page() tests/test_pagination.py:L10 -> paginate() shopkit/pagination.py:L1\nCode the failure points at:\n- paginate() shopkit/pagination.py:L1: called by test_first_page() tests/test_pagination.py:L6, test_last_page() tests/test_pagination.py:L10; calls nothing; 2 test(s) reach it",
+    "broken": [],
+    "removed": [],
+    "added": []
+  }
+}

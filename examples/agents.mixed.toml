@@ -1,0 +1,27 @@
+# A mixed team: a strong hosted model writes the code, local models plan, review and report.
+# The hosted roles use GUARDIAN_LLM_BASE_URL / GUARDIAN_LLM_API_KEY from .env; a role on another
+# endpoint never receives that key.
+
+[team]
+enabled = ["planner", "reviewer", "tester", "reporter"]
+
+[approvals]
+gates = ["plan", "publish"]
+
+[roles.fixer]
+model = "gemini-3.8-flash"           # main endpoint and key
+
+[roles.tester]
+model = "gemini-3.8-flash"
+
+[roles.planner]
+model = "qwen3:8b"
+base_url = "http://localhost:11434/v1"
+
+[roles.reviewer]
+model = "deepseek-r1:8b"
+base_url = "http://localhost:11434/v1"
+
+[roles.reporter]
+model = "llama3.2:3b"
+base_url = "http://localhost:11434/v1"

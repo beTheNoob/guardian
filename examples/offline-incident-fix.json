@@ -1,0 +1,11 @@
+[
+  {"content": "test_quote_without_coupon fails with KeyError: None and test_unknown_coupon_is_a_client_error gets KeyError instead of ValueError. Reading the pricing code.",
+   "tool_calls": [{"name": "read_file", "arguments": {"path": "shopapi/pricing.py"}}]},
+  {"content": "The last commit removed the coupon validation. Confirming.",
+   "tool_calls": [{"name": "git_show", "arguments": {"ref": "HEAD"}}]},
+  {"content": null,
+   "tool_calls": [{"name": "replace_in_file", "arguments": {"path": "shopapi/pricing.py", "old_text": "    percent = COUPONS[coupon]\n", "new_text": "    if coupon and coupon not in COUPONS:\n        raise ValueError(f\"unknown coupon {coupon!r}\")\n    percent = COUPONS[coupon] if coupon else 0\n"}}]},
+  {"content": null, "tool_calls": [{"name": "run_tests", "arguments": {}}]},
+  {"content": null,
+   "tool_calls": [{"name": "finish", "arguments": {"root_cause": "Commit 'pricing: simplify coupon lookup (hotfix)' dropped the check for a missing or unknown coupon, so quote() raised KeyError instead of applying no discount or rejecting the coupon.", "summary": "Restored the coupon validation: no coupon means no discount, and an unknown coupon is a ValueError (HTTP 400). The full suite passes."}}]}
+]

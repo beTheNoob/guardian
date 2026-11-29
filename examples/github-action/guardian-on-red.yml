@@ -1,0 +1,76 @@
+# Guardian as a GitHub Action: when the "tests" workflow fails on a branch of this repository,
+# Guardian reproduces the failure, repairs it, verifies it and opens a pull request. No server and
+# no tunnel: GitHub is the trigger, the runner is the machine, and the run's trace is uploaded as an
+# artifact next to the PR.
+#
+# Setup (once, in the repository that should be repaired):
+#   1. Copy this file to .github/workflows/guardian.yml.
+#   2. Settings > Secrets and variables > Actions > New repository secret:
+#        GUARDIAN_LLM_API_KEY   your model key (Gemini, Groq, OpenRouter, OpenAI, ...)
+#        GUARDIAN_GITHUB_TOKEN  a fine-grained token for THIS repository only:
+#                               Contents read/write, Pull requests read/write
+#   3. Settings > Secrets and variables > Actions > Variables (optional):
+#        GUARDIAN_LLM_BASE_URL, GUARDIAN_LLM_MODEL, GUARDIAN_PRICE_IN_PER_MTOK, GUARDIAN_PRICE_OUT_PER_MTOK
+#   4. Set GUARDIAN_SOURCE below to where Guardian is published (your fork's URL).
+#   5. Only if that Guardian repository is private: add a secret GUARDIAN_SOURCE_TOKEN, a fine-grained
+#      token with Contents read on the Guardian repository, so the runner can install it.
+#
+# Guardian never pushes to the base branch and never merges; the PR waits for a human.
+name: guardian
+on:
+  workflow_run:
+    workflows: ["tests"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guardian-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    # only red runs, only branches of this repository (never a fork's code with our secrets),
+    # and never Guardian's own branches (that is how loops start)
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      !startsWith(github.event.workflow_run.head_branch, 'guardian/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GUARDIAN_SOURCE: git+https://github.com/YOUR-NAME/guardian@main
+      GUARDIAN_LLM_API_KEY: ${{ secrets.GUARDIAN_LLM_API_KEY }}
+      GUARDIAN_GITHUB_TOKEN: ${{ secrets.GUARDIAN_GITHUB_TOKEN }}
+      GUARDIAN_LLM_BASE_URL: ${{ vars.GUARDIAN_LLM_BASE_URL }}
+      GUARDIAN_LLM_MODEL: ${{ vars.GUARDIAN_LLM_MODEL }}
+      GUARDIAN_PRICE_IN_PER_MTOK: ${{ vars.GUARDIAN_PRICE_IN_PER_MTOK }}
+      GUARDIAN_PRICE_OUT_PER_MTOK: ${{ vars.GUARDIAN_PRICE_OUT_PER_MTOK }}
+      GUARDIAN_MAX_COST_USD: "1.00"
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Guardian and its sandbox image
+        env:
+          GUARDIAN_SOURCE_TOKEN: ${{ secrets.GUARDIAN_SOURCE_TOKEN }}
+        run: |
+          src="$GUARDIAN_SOURCE"
+          if [ -n "$GUARDIAN_SOURCE_TOKEN" ]; then
+            src="${src/https:\/\//https://x-access-token:${GUARDIAN_SOURCE_TOKEN}@}"   # private Guardian repo
+          fi
+          pip install "$src"
+          guardian build-sandbox
+      - name: Repair the red build
+        id: fix
+        run: |
+          guardian fix "https://github.com/${{ github.repository }}" \
+            --ref "${{ github.event.workflow_run.head_branch }}"
+      - name: Upload the trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardian-trace-${{ github.run_id }}
+          path: .guardian/runs/
+          retention-days: 30

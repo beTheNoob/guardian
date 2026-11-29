@@ -1,0 +1,32 @@
+{
+  "run_id": "20261128-215650-f943",
+  "status": "gave_up",
+  "summary": "The test suite timed out before reporting a failure; a human should look at it.",
+  "root_cause": "",
+  "pr_url": null,
+  "patch_path": null,
+  "steps": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 4.47,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "",
+  "attempts": [],
+  "culprit": null,
+  "handoff_path": "/tmp/tmpzn39s1vp/hanging-suite/home/runs/20261128-215650-f943/handoff.md",
+  "team": {
+    "fixer": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/hanging-suite/home/runs/20261128-215650-f943/report.md",
+  "usage": {},
+  "tickets": {},
+  "codemap": null
+}

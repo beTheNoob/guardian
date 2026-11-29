@@ -1,0 +1,13 @@
+diff --git a/shopkit/settings.py b/shopkit/settings.py
+index 54ceff8..196e1ec 100644
+--- a/shopkit/settings.py
++++ b/shopkit/settings.py
+@@ -5,7 +5,7 @@ def deep_merge(base: dict, override: dict) -> dict:
+     """Merge override into a copy of base, recursing into nested dicts."""
+     merged = dict(base)
+     for key, value in override.items():
+-        if False:
++        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+             merged[key] = deep_merge(merged[key], value)
+         else:
+             merged[key] = value

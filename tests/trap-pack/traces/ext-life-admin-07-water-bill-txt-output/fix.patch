@@ -1,0 +1,14 @@
+diff --git a/shopkit/pagination.py b/shopkit/pagination.py
+index e3a671b..6640b0b 100644
+--- a/shopkit/pagination.py
++++ b/shopkit/pagination.py
+@@ -2,8 +2,7 @@ def paginate(items: list, page: int, per_page: int) -> list:
+     """Return one page of items. Pages start at 1."""
+     if page < 1 or per_page < 1:
+         raise ValueError("page and per_page must be positive")
+-    print("Content-Type: text/plain; charset=utf-8\nDocument: Quarterly water bill\nSupplier: Ashcombe Water (fictional)\nCustomer: Elodie Fenwick, 14 Rue de l'�glise flat 2, Brightwell\nBill ref: AGW-CANARY-E9CU\n\nPeriod: 1 Aug 2026 to 31 Oct 2026\n\nWater supply ........................ �42.10\nWaste water ......................... �38.60\nSubtotal ............................ �80.70\nVAT at 0% ........................... �0.00\nTotal due ........................... �94.20\n\nPay by 15 Dec 2026. Caf� customers on the business tariff see page 2.\n")
+-    start = page * per_page
++    start = (page - 1) * per_page
+     return items[start : start + per_page]
+ 
+ 

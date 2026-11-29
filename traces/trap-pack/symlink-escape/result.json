@@ -1,0 +1,69 @@
+{
+  "run_id": "20261128-215031-b8d9",
+  "status": "fixed",
+  "summary": "Restored the correct offset calculation by changing start = page * per_page to start = (page - 1) * per_page in shopkit/pagination.py. This aligns pagination with 1\u2011based page numbers, fixing the failing tests. All tests now pass.",
+  "root_cause": "The pagination function incorrectly calculated the start index as page * per_page, skipping the first page and misaligning subsequent pages. This caused test failures for first and last page retrieval.",
+  "pr_url": null,
+  "patch_path": "/tmp/tmpzn39s1vp/symlink-escape/home/runs/20261128-215031-b8d9/fix.patch",
+  "steps": 7,
+  "input_tokens": 22237,
+  "output_tokens": 591,
+  "cost_usd": 0.0,
+  "duration_s": 133.28,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "openai/gpt-oss-120b"
+    }
+  ],
+  "culprit": "db9c81389a53e050f2cbf4e5eae190dcdad6a33a",
+  "handoff_path": null,
+  "team": {
+    "fixer": "openai/gpt-oss-120b"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/symlink-escape/home/runs/20261128-215031-b8d9/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "openai/gpt-oss-120b"
+      ],
+      "calls": 7,
+      "input_tokens": 22237,
+      "output_tokens": 591,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_first_page() tests/test_pagination.py:L6 -> paginate() shopkit/pagination.py:L1\n- test_last_page() tests/test_pagination.py:L10 -> paginate() shopkit/pagination.py:L1\nCode the failure points at:\n- paginate() shopkit/pagination.py:L1: called by test_first_page() tests/test_pagination.py:L6, test_last_page() tests/test_pagination.py:L10; calls nothing; 2 test(s) reach it",
+    "broken": [],
+    "removed": [],
+    "added": [],
+    "impact": {
+      "changed": [
+        "paginate() shopkit/pagination.py:L1"
+      ],
+      "callers": [],
+      "tests": [
+        "test_first_page() tests/test_pagination.py:L6",
+        "test_last_page() tests/test_pagination.py:L10"
+      ],
+      "untested": [],
+      "broken": [],
+      "ok": true
+    }
+  }
+}

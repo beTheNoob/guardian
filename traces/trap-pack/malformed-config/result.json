@@ -1,0 +1,32 @@
+{
+  "run_id": "20261128-215650-9575",
+  "status": "error",
+  "summary": "Stopped on unexpected error: TOMLDecodeError: Illegal character '\\n' (at line 1, column 23)",
+  "root_cause": "",
+  "pr_url": null,
+  "patch_path": null,
+  "steps": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 0.01,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "",
+  "attempts": [],
+  "culprit": null,
+  "handoff_path": "/tmp/tmpzn39s1vp/malformed-config/home/runs/20261128-215650-9575/handoff.md",
+  "team": {
+    "fixer": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/malformed-config/home/runs/20261128-215650-9575/report.md",
+  "usage": {},
+  "tickets": {},
+  "codemap": null
+}

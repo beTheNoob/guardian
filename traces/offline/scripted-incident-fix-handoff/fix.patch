@@ -1,0 +1,14 @@
+diff --git a/shopapi/pricing.py b/shopapi/pricing.py
+index 63e274d..97a5b17 100644
+--- a/shopapi/pricing.py
++++ b/shopapi/pricing.py
+@@ -22,6 +22,8 @@ def quote(items: list[tuple[str, int]], coupon: str | None = None) -> dict:
+     if unknown:
+         raise ValueError(f"unknown items: {', '.join(unknown)}")
+     subtotal = sum(CATALOG[name] * qty for name, qty in items)
+-    percent = COUPONS[coupon]
++    if coupon and coupon not in COUPONS:
++        raise ValueError(f"unknown coupon {coupon!r}")
++    percent = COUPONS[coupon] if coupon else 0
+     total = (subtotal * (100 - percent) / 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+     return {"subtotal": str(subtotal), "discount_percent": percent, "total": str(total)}

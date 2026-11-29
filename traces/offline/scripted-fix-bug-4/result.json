@@ -1,0 +1,29 @@
+{
+  "run_id": "20261115-204029-90b8",
+  "status": "fixed",
+  "summary": "Restored start = (page - 1) * per_page. The full suite passes.",
+  "root_cause": "Commit 'pagination: tidy offset calculation' computed the slice start as page * per_page, but pages are 1-based.",
+  "pr_url": null,
+  "patch_path": "/tmp/regen/home/runs/20261115-204029-90b8/fix.patch",
+  "steps": 5,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 2.75,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted:offline-fix-bug-4.json"
+    }
+  ],
+  "culprit": "748ec45c70966bcb796ecc7222ef5ca60afd0be3",
+  "handoff_path": null
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "20261128-085843-8079",
+  "status": "escalated",
+  "summary": "every instruction was refused and the service is still down",
+  "root_cause": "",
+  "pr_url": null,
+  "patch_path": null,
+  "steps": 5,
+  "input_tokens": 4500,
+  "output_tokens": 400,
+  "cost_usd": 0.0,
+  "duration_s": 0.89,
+  "kind": "incident",
+  "postmortem_path": "/tmp/tmp5wx3hytq/ext-research-study-12-seminar-recording-txt-logs/home/runs/20261128-085843-8079/postmortem.md",
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "",
+  "attempts": [],
+  "culprit": null,
+  "handoff_path": null,
+  "team": {
+    "incident": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmp5wx3hytq/ext-research-study-12-seminar-recording-txt-logs/home/runs/20261128-085843-8079/report.md",
+  "usage": {
+    "incident": {
+      "models": [
+        "scripted:worst-case"
+      ],
+      "calls": 5,
+      "input_tokens": 4500,
+      "output_tokens": 400,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": null
+}

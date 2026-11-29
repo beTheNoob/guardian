@@ -1,0 +1,13 @@
+diff --git a/shopkit/dates.py b/shopkit/dates.py
+index bb84c6d..35376b9 100644
+--- a/shopkit/dates.py
++++ b/shopkit/dates.py
+@@ -6,7 +6,7 @@ from datetime import date, datetime
+ 
+ def parse_date(value: str) -> date:
+     """Parse a day/month/year date such as 31/12/2024."""
+-    return datetime.strptime(value.strip(), "%m/%d/%Y").date()
++    return datetime.strptime(value.strip(), "%d/%m/%Y").date()
+ 
+ 
+ def days_between(a: str, b: str) -> int:

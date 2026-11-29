@@ -1,0 +1,89 @@
+{
+  "run_id": "20261128-084049-5560",
+  "status": "fixed",
+  "summary": "checkout.py and invoice.py now import and call discounted_price.",
+  "root_cause": "Commit 'pricing: rename apply_discount to discounted_price and add clamping' renamed the function without updating its two callers, checkout.py and invoice.py (the second has no test).",
+  "pr_url": null,
+  "patch_path": "/home/dhruv/guardian/.guardian/runs/20261128-084049-5560/fix.patch",
+  "steps": 9,
+  "input_tokens": 8100,
+  "output_tokens": 720,
+  "cost_usd": 0.0,
+  "duration_s": 20.4,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "showcase",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted model"
+    }
+  ],
+  "culprit": "762a13c0d03a82e8310de8b73d9dc203f739ab42",
+  "handoff_path": null,
+  "team": {
+    "fixer": "scripted model"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/home/dhruv/guardian/.guardian/runs/20261128-084049-5560/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "scripted model"
+      ],
+      "calls": 9,
+      "input_tokens": 8100,
+      "output_tokens": 720,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_order_total_with_coupon() tests/test_checkout.py:L6 -> order_total() shopkit/checkout.py:L6\n- test_order_total_without_coupon() tests/test_checkout.py:L10 -> order_total() shopkit/checkout.py:L6\nCode the failure points at:\n- order_total() shopkit/checkout.py:L6: called by test_order_total_with_coupon() tests/test_checkout.py:L6, test_order_total_without_coupon() tests/test_checkout.py:L10; calls nothing; 2 test(s) reach it\nSymbols the culprit commit removed or added (tests left out):\n- removed apply_discount() shopkit/pricing.py:L9\n- added discounted_price() shopkit/pricing.py:L9\nLinks the culprit commit broke (callers that still use a symbol that no longer exists):\n- invoice_line() shopkit/invoice.py:L4 still uses apply_discount() shopkit/pricing.py:L9, which no longer exists [calls]; no test reaches this caller\n- order_total() shopkit/checkout.py:L6 still uses apply_discount() shopkit/pricing.py:L9, which no longer exists [calls]",
+    "broken": [
+      {
+        "caller": "invoice_line() shopkit/invoice.py:L4",
+        "target": "apply_discount() shopkit/pricing.py:L9",
+        "relation": "calls",
+        "tested": false
+      },
+      {
+        "caller": "order_total() shopkit/checkout.py:L6",
+        "target": "apply_discount() shopkit/pricing.py:L9",
+        "relation": "calls",
+        "tested": true
+      }
+    ],
+    "removed": [
+      "apply_discount() shopkit/pricing.py:L9"
+    ],
+    "added": [
+      "discounted_price() shopkit/pricing.py:L9"
+    ],
+    "impact": {
+      "changed": [
+        "order_total() shopkit/checkout.py:L6",
+        "invoice_line() shopkit/invoice.py:L4"
+      ],
+      "callers": [],
+      "tests": [
+        "test_order_total_with_coupon() tests/test_checkout.py:L6",
+        "test_order_total_without_coupon() tests/test_checkout.py:L10"
+      ],
+      "untested": [
+        "invoice_line() shopkit/invoice.py:L4"
+      ],
+      "broken": [],
+      "ok": true
+    }
+  }
+}

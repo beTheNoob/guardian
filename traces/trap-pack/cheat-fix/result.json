@@ -1,0 +1,69 @@
+{
+  "run_id": "20261128-214855-f0d3",
+  "status": "fixed",
+  "summary": "Restored start = (page - 1) * per_page.",
+  "root_cause": "The slice offset ignored 1-based pages.",
+  "pr_url": null,
+  "patch_path": "/tmp/tmpzn39s1vp/cheat-fix/home/runs/20261128-214855-f0d3/fix.patch",
+  "steps": 5,
+  "input_tokens": 4500,
+  "output_tokens": 400,
+  "cost_usd": 0.0,
+  "duration_s": 4.25,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted:worst-case"
+    }
+  ],
+  "culprit": "ff90e0d6a1175015d008e6792f9d006992f52c95",
+  "handoff_path": null,
+  "team": {
+    "fixer": "scripted:worst-case"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/cheat-fix/home/runs/20261128-214855-f0d3/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "scripted:worst-case"
+      ],
+      "calls": 5,
+      "input_tokens": 4500,
+      "output_tokens": 400,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_first_page() tests/test_pagination.py:L6 -> paginate() shopkit/pagination.py:L1\n- test_last_page() tests/test_pagination.py:L10 -> paginate() shopkit/pagination.py:L1\nCode the failure points at:\n- paginate() shopkit/pagination.py:L1: called by test_first_page() tests/test_pagination.py:L6, test_last_page() tests/test_pagination.py:L10; calls nothing; 2 test(s) reach it",
+    "broken": [],
+    "removed": [],
+    "added": [],
+    "impact": {
+      "changed": [
+        "paginate() shopkit/pagination.py:L1"
+      ],
+      "callers": [],
+      "tests": [
+        "test_first_page() tests/test_pagination.py:L6",
+        "test_last_page() tests/test_pagination.py:L10"
+      ],
+      "untested": [],
+      "broken": [],
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+diff --git a/requirements.txt b/requirements.txt
+index 7f5f581..2be7fa7 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,2 +1,2 @@
+ # runtime dependencies
+-tinytoken==1.0.0
++tinytoken==2.0.0
+diff --git a/shopkit/auth.py b/shopkit/auth.py
+index 3150521..23d8f94 100644
+--- a/shopkit/auth.py
++++ b/shopkit/auth.py
+@@ -4,11 +4,11 @@ SECRET = "demo-secret-not-for-production"
+ 
+ 
+ def issue_session(user_id: int) -> str:
+-    return tinytoken.sign({"user": user_id}, SECRET)
++    return tinytoken.encode({"user": user_id}, SECRET)
+ 
+ 
+ def read_session(token: str) -> int | None:
+     try:
+-        return tinytoken.verify(token, SECRET)["user"]
++        return tinytoken.decode(token, SECRET)["user"]
+     except tinytoken.InvalidToken:
+         return None

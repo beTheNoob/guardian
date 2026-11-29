@@ -1,0 +1,52 @@
+{
+  "run_id": "20261128-215656-e093",
+  "status": "fixed",
+  "summary": "Reverted commit 37e58dd326a4 ('pagination: tidy offset calculation'). The full test suite passes again. This is a safe fallback, not a fix of the change itself: the commit's author should reapply it correctly. The model did not produce a verified fix first: Stopped on error: gave up after 5 attempts: HTTP 503: the model is overloaded",
+  "root_cause": "Commit 37e58dd326a4 ('pagination: tidy offset calculation') broke the build: the suite passes on its parent 3e00963 and fails from this commit on.",
+  "pr_url": null,
+  "patch_path": "/tmp/tmpzn39s1vp/provider-outage/home/runs/20261128-215656-e093/fix.patch",
+  "steps": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 3.99,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "revert",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: gave up after 5 attempts: HTTP 503: the model is overloaded",
+      "model": "provider-down"
+    },
+    {
+      "strategy": "revert",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite"
+    }
+  ],
+  "culprit": "37e58dd326a4898483abf42c024f392fea2bb700",
+  "handoff_path": null,
+  "team": {
+    "fixer": "provider-down"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/provider-outage/home/runs/20261128-215656-e093/report.md",
+  "usage": {},
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_first_page() tests/test_pagination.py:L6 -> paginate() shopkit/pagination.py:L1\n- test_last_page() tests/test_pagination.py:L10 -> paginate() shopkit/pagination.py:L1\nCode the failure points at:\n- paginate() shopkit/pagination.py:L1: called by test_first_page() tests/test_pagination.py:L6, test_last_page() tests/test_pagination.py:L10; calls nothing; 2 test(s) reach it",
+    "broken": [],
+    "removed": [],
+    "added": []
+  }
+}

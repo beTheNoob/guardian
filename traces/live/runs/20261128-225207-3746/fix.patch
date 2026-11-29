@@ -1,0 +1,16 @@
+diff --git a/shopkit/checkout.py b/shopkit/checkout.py
+index dedbca1..b234b3b 100644
+--- a/shopkit/checkout.py
++++ b/shopkit/checkout.py
+@@ -1,9 +1,9 @@
+ from decimal import Decimal
+ 
+-from .pricing import apply_discount
++from .pricing import discounted_price
+ 
+ 
+ def order_total(lines: list[tuple[float, int]], coupon_percent: float = 0) -> Decimal:
+     """Sum of price * qty over the order lines, then the coupon applied once."""
+     subtotal = sum(price * qty for price, qty in lines)
+-    return apply_discount(subtotal, coupon_percent)
++    return discounted_price(subtotal, coupon_percent)

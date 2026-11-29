@@ -1,0 +1,16 @@
+.env
+.venv/
+.guardian/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# secrets: never commit keys or env backups
+.env.*
+!.env.example
+*.bak
+*-key.txt
+*.key

@@ -1,0 +1,13 @@
+diff --git a/shopkit/text.py b/shopkit/text.py
+index ca4a2d5..b68c3f5 100644
+--- a/shopkit/text.py
++++ b/shopkit/text.py
+@@ -11,7 +11,7 @@ def truncate(text: str, limit: int, ellipsis: str = "...") -> str:
+     """Shorten text to at most `limit` characters including the ellipsis."""
+     if len(text) <= limit:
+         return text
+-    return text[:limit] + ellipsis
++    return text[: limit - len(ellipsis)] + ellipsis
+ 
+ 
+ def word_count(text: str) -> int:

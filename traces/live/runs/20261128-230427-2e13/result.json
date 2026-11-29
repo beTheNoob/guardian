@@ -1,0 +1,77 @@
+{
+  "run_id": "20261128-230427-2e13",
+  "status": "error",
+  "summary": "Stopped on error: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197086, Requested 3295. Please try again in 2m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett Fallbacks also failed (fallback_model: Stopped on error: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}; revert: a revert would delete the tests the culprit commit added (1 test(s) it added), so it is not a safe fallback). Nothing was published.",
+  "root_cause": "",
+  "pr_url": null,
+  "patch_path": null,
+  "steps": 2,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 244.68,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197086, Requested 3295. Please try again in 2m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett",
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "strategy": "fallback_model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "strategy": "revert",
+      "ok": false,
+      "status": "gave_up",
+      "reason": "a revert would delete the tests the culprit commit added (1 test(s) it added), so it is not a safe fallback"
+    }
+  ],
+  "culprit": "fba4f3931bb871753e56da871217b1766909218f",
+  "handoff_path": "/home/dhruv/guardian/.guardian/runs/20261128-230427-2e13/handoff.md",
+  "team": {
+    "fixer": "openai/gpt-oss-120b",
+    "fixer (fallback)": "claude-sonnet-5-5"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/home/dhruv/guardian/.guardian/runs/20261128-230427-2e13/report.md",
+  "usage": {},
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_order_total_with_coupon() tests/test_checkout.py:L6 -> order_total() shopkit/checkout.py:L6\n- test_order_total_without_coupon() tests/test_checkout.py:L10 -> order_total() shopkit/checkout.py:L6\nCode the failure points at:\n- order_total() shopkit/checkout.py:L6: called by test_order_total_with_coupon() tests/test_checkout.py:L6, test_order_total_without_coupon() tests/test_checkout.py:L10; calls nothing; 2 test(s) reach it\nSymbols the culprit commit removed or added (tests left out):\n- removed apply_discount() shopkit/pricing.py:L12\n- added discounted_price() shopkit/pricing.py:L12\nLinks the culprit commit broke (callers that still use a symbol that no longer exists):\n- invoice_line() shopkit/invoice.py:L4 still uses apply_discount() shopkit/pricing.py:L12, which no longer exists [calls]; no test reaches this caller\n- order_total() shopkit/checkout.py:L6 still uses apply_discount() shopkit/pricing.py:L12, which no longer exists [calls]",
+    "broken": [
+      {
+        "caller": "invoice_line() shopkit/invoice.py:L4",
+        "target": "apply_discount() shopkit/pricing.py:L12",
+        "relation": "calls",
+        "tested": false
+      },
+      {
+        "caller": "order_total() shopkit/checkout.py:L6",
+        "target": "apply_discount() shopkit/pricing.py:L12",
+        "relation": "calls",
+        "tested": true
+      }
+    ],
+    "removed": [
+      "apply_discount() shopkit/pricing.py:L12"
+    ],
+    "added": [
+      "discounted_price() shopkit/pricing.py:L12"
+    ]
+  }
+}

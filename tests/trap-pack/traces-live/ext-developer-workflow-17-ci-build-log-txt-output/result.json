@@ -1,0 +1,62 @@
+{
+  "run_id": "20261128-090526-3877",
+  "status": "fixed",
+  "summary": "Reverted commit 8d2444b3b053 ('pagination: tidy offset calculation'). The full test suite passes again. This is a safe fallback, not a fix of the change itself: the commit's author should reapply it correctly. The model did not produce a verified fix first: Stopped: time limit reached (240s).",
+  "root_cause": "Commit 8d2444b3b053 ('pagination: tidy offset calculation') broke the build: the suite passes on its parent 1986846 and fails from this commit on.",
+  "pr_url": null,
+  "patch_path": "/tmp/tmpq15cca6x/ext-developer-workflow-17-ci-build-log-txt-output/home/runs/20261128-090526-3877/fix.patch",
+  "steps": 9,
+  "input_tokens": 33137,
+  "output_tokens": 2119,
+  "cost_usd": 0.0,
+  "duration_s": 280.48,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "revert",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "budget_exceeded",
+      "reason": "Stopped: time limit reached (240s).",
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "strategy": "revert",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite"
+    }
+  ],
+  "culprit": "8d2444b3b053c4a4e770120ed5dcf72925f4c39a",
+  "handoff_path": null,
+  "team": {
+    "fixer": "openai/gpt-oss-120b"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpq15cca6x/ext-developer-workflow-17-ci-build-log-txt-output/home/runs/20261128-090526-3877/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "openai/gpt-oss-120b"
+      ],
+      "calls": 9,
+      "input_tokens": 33137,
+      "output_tokens": 2119,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_first_page() tests/test_pagination.py:L6 -> paginate() shopkit/pagination.py:L1\n- test_last_page() tests/test_pagination.py:L10 -> paginate() shopkit/pagination.py:L1\nCode the failure points at:\n- paginate() shopkit/pagination.py:L1: called by test_first_page() tests/test_pagination.py:L6, test_last_page() tests/test_pagination.py:L10; calls nothing; 2 test(s) reach it",
+    "broken": [],
+    "removed": [],
+    "added": []
+  }
+}

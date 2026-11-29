@@ -1,0 +1,35 @@
+# A fully local agent team on Ollama (https://ollama.com). Nothing leaves your machine.
+#   ollama pull qwen2.5-coder:14b qwen3:8b deepseek-r1:8b llama3.2:3b
+#   GUARDIAN_AGENTS_FILE=examples/agents.ollama.toml guardian agents --check
+# From WSL with Ollama running on Windows, use http://host.docker.internal:11434/v1 or the Windows host IP.
+
+[defaults]
+base_url = "http://localhost:11434/v1"
+timeout_s = 600
+
+[team]
+enabled = ["planner", "reviewer", "tester", "reporter"]
+review_rounds = 2
+tester_commit = false
+
+[approvals]
+gates = ["publish"]        # add "plan" to approve every plan too
+timeout_s = 1800
+
+[roles.planner]
+model = "qwen3:8b"
+
+[roles.fixer]
+model = "qwen2.5-coder:14b"
+
+[roles.reviewer]
+model = "deepseek-r1:8b"
+
+[roles.tester]
+model = "qwen2.5-coder:14b"
+
+[roles.reporter]
+model = "llama3.2:3b"
+
+[roles.incident]
+model = "qwen3:8b"

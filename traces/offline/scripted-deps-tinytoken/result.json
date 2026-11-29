@@ -1,0 +1,29 @@
+{
+  "run_id": "20261115-204035-4a24",
+  "status": "fixed",
+  "summary": "Upgraded and adapted the code to the new versions. shopkit.auth now calls tinytoken.encode() and tinytoken.decode(). Behaviour is unchanged and the full suite passes.",
+  "root_cause": "Known vulnerabilities in pinned dependencies: tinytoken 1.0.0 -> 2.0.0 (GUARDIAN-DEMO-0001)",
+  "pr_url": null,
+  "patch_path": "/tmp/regen/home/runs/20261115-204035-4a24/fix.patch",
+  "steps": 4,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "duration_s": 3.42,
+  "kind": "deps",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted:offline-deps-tinytoken.json"
+    }
+  ],
+  "culprit": null,
+  "handoff_path": null
+}

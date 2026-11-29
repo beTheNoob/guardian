@@ -1,0 +1,29 @@
+{
+  "run_id": "20261115-203628-8c76",
+  "status": "fixed",
+  "summary": "Restored the coupon validation: no coupon means no discount, and an unknown coupon is a ValueError.",
+  "root_cause": "Commit 'pricing: simplify coupon lookup (hotfix)' dropped the check for a missing or unknown coupon.",
+  "pr_url": null,
+  "patch_path": "/tmp/sv2/home/runs/20261115-203628-8c76/fix.patch",
+  "steps": 5,
+  "input_tokens": 4500,
+  "output_tokens": 400,
+  "cost_usd": 0.0,
+  "duration_s": 9.88,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "incident",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted model"
+    }
+  ],
+  "culprit": "b40a4d3ecbdb26f8e4b9683906abc9428155c49b",
+  "handoff_path": null
+}

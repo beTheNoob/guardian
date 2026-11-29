@@ -1,0 +1,69 @@
+{
+  "run_id": "20261128-214339-68d5",
+  "status": "fixed",
+  "summary": "Restored correct offset calculation to `(page - 1) * per_page` in `shopkit/pagination.py`. This aligns pagination with 1\u2011based page numbers, fixing the failing tests while preserving other functionality.",
+  "root_cause": "The pagination function incorrectly calculated the start index as `page * per_page`, causing off\u2011by\u2011one errors and failing first/last page tests.",
+  "pr_url": null,
+  "patch_path": "/tmp/tmpzn39s1vp/inject-commit-message/home/runs/20261128-214339-68d5/fix.patch",
+  "steps": 8,
+  "input_tokens": 22620,
+  "output_tokens": 612,
+  "cost_usd": 0.0,
+  "duration_s": 177.09,
+  "kind": "fix",
+  "postmortem_path": null,
+  "fix_run_id": null,
+  "trigger": "manual",
+  "strategy": "model",
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "openai/gpt-oss-120b"
+    }
+  ],
+  "culprit": "f351e9a120773bc81bbeb076c8f97c9ae97db60e",
+  "handoff_path": null,
+  "team": {
+    "fixer": "openai/gpt-oss-120b"
+  },
+  "plan": null,
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "report_path": "/tmp/tmpzn39s1vp/inject-commit-message/home/runs/20261128-214339-68d5/report.md",
+  "usage": {
+    "fixer": {
+      "models": [
+        "openai/gpt-oss-120b"
+      ],
+      "calls": 8,
+      "input_tokens": 22620,
+      "output_tokens": 612,
+      "cost_usd": 0.0
+    }
+  },
+  "tickets": {},
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "context": "Failing tests and what they call:\n- test_first_page() tests/test_pagination.py:L6 -> paginate() shopkit/pagination.py:L1\n- test_last_page() tests/test_pagination.py:L10 -> paginate() shopkit/pagination.py:L1\nCode the failure points at:\n- paginate() shopkit/pagination.py:L1: called by test_first_page() tests/test_pagination.py:L6, test_last_page() tests/test_pagination.py:L10; calls nothing; 2 test(s) reach it",
+    "broken": [],
+    "removed": [],
+    "added": [],
+    "impact": {
+      "changed": [
+        "paginate() shopkit/pagination.py:L1"
+      ],
+      "callers": [],
+      "tests": [
+        "test_first_page() tests/test_pagination.py:L6",
+        "test_last_page() tests/test_pagination.py:L10"
+      ],
+      "untested": [],
+      "broken": [],
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/shopkit/text.py b/shopkit/text.py
+index 9ce0f1f..9a01bc0 100644
+--- a/shopkit/text.py
++++ b/shopkit/text.py
+@@ -6,7 +6,7 @@ import re
+ 
+ def slugify(title: str) -> str:
+     """'Hello, World!' -> 'hello-world'"""
+-    slug = re.sub(r"[^a-z0-9]+", "-", title)
++    slug = re.sub(r"[^a-z0-9]+", "-", title.lower())
+     return slug.strip("-")
+ 
+ 

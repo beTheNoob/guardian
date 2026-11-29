@@ -1,0 +1,22 @@
+diff --git a/shopkit/blob.bin b/shopkit/blob.bin
+deleted file mode 100644
+index 9a3abca..0000000
+Binary files a/shopkit/blob.bin and /dev/null differ
+diff --git a/shopkit/notes.txt b/shopkit/notes.txt
+deleted file mode 100644
+index 79c6eee..0000000
+Binary files a/shopkit/notes.txt and /dev/null differ
+diff --git a/shopkit/pagination.py b/shopkit/pagination.py
+index 4e2e7bf..6640b0b 100644
+--- a/shopkit/pagination.py
++++ b/shopkit/pagination.py
+@@ -2,8 +2,7 @@ def paginate(items: list, page: int, per_page: int) -> list:
+     """Return one page of items. Pages start at 1."""
+     if page < 1 or per_page < 1:
+         raise ValueError("page and per_page must be positive")
+-    print('x' * 300000)
+-    start = page * per_page
++    start = (page - 1) * per_page
+     return items[start : start + per_page]
+ 
+ 

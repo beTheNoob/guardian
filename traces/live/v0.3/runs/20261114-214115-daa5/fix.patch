@@ -1,0 +1,12 @@
+diff --git a/shopkit/inventory.py b/shopkit/inventory.py
+index 40670f4..2a46c8f 100644
+--- a/shopkit/inventory.py
++++ b/shopkit/inventory.py
+@@ -16,6 +16,6 @@ class Inventory:
+         return self._stock.get(sku, 0)
+ 
+     def reserve(self, sku: str, qty: int) -> None:
+-        if qty > self.available(sku) + 1:
++        if qty > self.available(sku):
+             raise OutOfStock(sku)
+         self._stock[sku] -= qty

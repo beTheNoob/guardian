@@ -1,0 +1,10 @@
+{
+  "id": 1,
+  "requested_at": "2026-11-22T19:05:08+00:00",
+  "gate": "plan",
+  "action": "Approve the repair plan",
+  "reason": "Guardian will let the fixer edit the code only after a person approves this plan. Add a note to steer the fixer.",
+  "details": "Root cause: Commit 'pagination: tidy offset calculation' changed the slice start to page * per_page, but pages are 1-based, so every page is shifted by one.\nFiles: shopkit/pagination.py\nPlan: In paginate(), compute start = (page - 1) * per_page. Change nothing else. Confirm with tests/test_pagination.py, then the full suite.\n\n(planner: scripted planner, model-written)",
+  "command": [],
+  "target": null
+}

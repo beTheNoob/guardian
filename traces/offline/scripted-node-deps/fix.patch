@@ -1,0 +1,31 @@
+diff --git a/package.json b/package.json
+index ff9a74e..229589c 100644
+--- a/package.json
++++ b/package.json
+@@ -7,6 +7,6 @@
+     "test": "node --test"
+   },
+   "dependencies": {
+-    "tinytoken": "1.0.0"
++    "tinytoken": "2.0.0"
+   }
+ }
+diff --git a/src/session.js b/src/session.js
+index 42c48ff..246547c 100644
+--- a/src/session.js
++++ b/src/session.js
+@@ -4,12 +4,12 @@ const tinytoken = require('tinytoken');
+ const SECRET = 'demo-secret-not-for-production';
+ 
+ function issueSession(userId) {
+-  return tinytoken.sign({ user: userId }, SECRET);
++  return tinytoken.encode({ user: userId }, SECRET);
+ }
+ 
+ function readSession(token) {
+   try {
+-    return tinytoken.verify(token, SECRET).user;
++    return tinytoken.decode(token, SECRET).user;
+   } catch (err) {
+     if (err instanceof tinytoken.InvalidToken) return null;
+     throw err;

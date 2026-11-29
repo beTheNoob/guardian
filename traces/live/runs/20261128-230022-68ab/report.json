@@ -1,0 +1,203 @@
+{
+  "run_id": "20261128-230022-68ab",
+  "kind": "fix",
+  "trigger": "manual",
+  "source": "/tmp/tmp8g0ld8gs/bug-15",
+  "started_at": "2026-11-28T23:00:22.707+00:00",
+  "finished_at": "2026-11-28T23:04:27.935+00:00",
+  "status": "error",
+  "tone": "bad",
+  "headline": "Stopped on an error",
+  "next_step": "Fix the error below and run the same command again.",
+  "summary": "Stopped on error: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197653, Requested 3652. Please try again in 9m23.76s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/setti Fallbacks also failed (fallback_model: Stopped on error: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}; revert: a revert would delete the tests the culprit commit added (tests/test_release.py), so it is not a safe fallback). Nothing was published.",
+  "root_cause": "",
+  "strategy": "",
+  "culprit": "cbaec4c39ce0683da192292d6f26046e3db9435f",
+  "pr_url": null,
+  "files": {
+    "handoff_path": "/home/dhruv/guardian/.guardian/runs/20261128-230022-68ab/handoff.md"
+  },
+  "ai_summary": null,
+  "team": [
+    {
+      "role": "fixer",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "hosted",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "role": "fixer (fallback)",
+      "model": "claude-sonnet-5-5",
+      "endpoint": "hosted",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    }
+  ],
+  "gates": [],
+  "phases": [
+    {
+      "name": "prepare",
+      "at": "2026-11-28T23:00:22.707+00:00",
+      "seconds": 0.0
+    },
+    {
+      "name": "reproduce",
+      "at": "2026-11-28T23:00:22.729+00:00",
+      "seconds": 2.2
+    },
+    {
+      "name": "diagnose",
+      "at": "2026-11-28T23:00:24.942+00:00",
+      "seconds": 0.9
+    },
+    {
+      "name": "map",
+      "at": "2026-11-28T23:00:25.866+00:00",
+      "seconds": 0.8
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-28T23:00:26.668+00:00",
+      "seconds": 240.9
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-28T23:04:27.618+00:00",
+      "seconds": 0.3
+    }
+  ],
+  "diagnosis": {
+    "tests": {
+      "errors": 0,
+      "failed": 2,
+      "failing": [
+        "tests/test_inventory.py::test_reserve_exact_stock",
+        "tests/test_release.py::test_release_returns_units"
+      ],
+      "known": true,
+      "passed": 15,
+      "runner": "pytest",
+      "skipped": 0
+    },
+    "locations": [
+      "tests/test_inventory.py:10",
+      "tests/test_release.py:9"
+    ],
+    "flaky": [],
+    "culprit": {
+      "probes": [
+        {
+          "passed": true,
+          "sha": "7cd19bb92633ad6ae6051d921b77fd084ea6acb2",
+          "subject": "Initial shopkit release"
+        }
+      ],
+      "reason": "the suite passes on its parent 7cd19bb and fails from this commit on",
+      "sha": "cbaec4c39ce0683da192292d6f26046e3db9435f",
+      "subject": "inventory: add release() and simplify reserve()"
+    }
+  },
+  "codemap": {
+    "graphify": "0.9.122.dist",
+    "builds": [
+      {
+        "graph": "head",
+        "nodes": 74,
+        "edges": 121,
+        "seconds": 0.49
+      },
+      {
+        "graph": "before",
+        "nodes": 68,
+        "edges": 108,
+        "seconds": 0.29
+      }
+    ],
+    "text": "Failing tests and what they call:\n- test_reserve_exact_stock() tests/test_inventory.py:L6 -> Inventory shopkit/inventory.py:L8, Inventory shopkit/inventory.py:L8, .add() shopkit/inventory.py:L12\n- test_release_returns_units() tests/test_release.py:L4 -> Inventory shopkit/inventory.py:L8, Inventory shopkit/inventory.py:L8, .add() shopkit/inventory.py:L12\nCode the failure points at:\n- Inventory shopkit/inventory.py:L8: called by test_reserve_exact_stock() tests/test_inventory.py:L6, test_cannot_oversell() tests/test_inventory.py:L13, test_release_returns_units() tests/test_release.py:L4; calls .__init__() shopkit/inventory.py:L9, .add() shopkit/inventory.py:L12, .available() shopkit/inventory.py:L15, .reserve() shopkit/inventory.py:L18 and 1 more; 3 test(s) reach it\n- .add() shopkit/inventory.py:L12: called by Inventory shopkit/inventory.py:L8, test_reserve_exact_stock() tests/test_inventory.py:L6, test_cannot_oversell() tests/test_inventory.py:L13, test_release_returns_units() tests/test_release.py:L4; calls nothing; 3 test(s) reach it\n- .reserve() shopkit/inventory.py:L18: called by Inventory shopkit/inventory.py:L8, test_reserve_exact_stock() tests/test_inventory.py:L6, test_cannot_oversell() tests/test_inventory.py:L13, test_release_returns_units() tests/test_release.py:L4; calls .available() shopkit/inventory.py:L15, OutOfStock shopkit/inventory.py:L4; 3 test(s) reach it\n- .available() shopkit/inventory.py:L15: called by Inventory shopkit/inventory.py:L8, .reserve() shopkit/inventory.py:L18, .release() shopkit/inventory.py:L23, test_reserve_exact_stock() tests/test_inventory.py:L6 and 2 more; calls nothing; 3 test(s) reach it\n(code map shortened)",
+    "chars": 1677,
+    "broken": [],
+    "impacts": []
+  },
+  "plan": null,
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197653, Requested 3652. Please try again in 9m23.76s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/setti",
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "strategy": "fallback_model",
+      "ok": false,
+      "status": "error",
+      "reason": "Stopped on error: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "strategy": "revert",
+      "ok": false,
+      "status": "gave_up",
+      "reason": "a revert would delete the tests the culprit commit added (tests/test_release.py), so it is not a safe fallback"
+    }
+  ],
+  "reviews": [],
+  "regression_test": null,
+  "approvals": [],
+  "tests": [
+    {
+      "phase": "reproduce",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 1.2,
+      "counts": "15 passed, 2 failed"
+    },
+    {
+      "phase": "reproduce_again_1",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 1.01,
+      "counts": "15 passed, 2 failed"
+    }
+  ],
+  "verification": [],
+  "actions": [],
+  "changes": [],
+  "safety": {
+    "denied": [
+      {
+        "rule": "tests.lost",
+        "detail": "reverting cbaec4c39ce0 would delete tests/test_release.py",
+        "role": "fixer",
+        "tool": "revert"
+      }
+    ],
+    "loops": 0,
+    "invalid_tool_calls": 0,
+    "errors": [
+      "LLMError: gave up after 5 attempts: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m6zp370meq18h7ydq03sk1xf` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197653, Requested 3652. Please try again in 9m23.76s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/setti",
+      "LLMError: HTTP 400: {\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\",\"type\":\"invalid_request_error\",\"param\":null}}"
+    ]
+  },
+  "usage": {
+    "steps": 2,
+    "max_steps": 25,
+    "tokens": 0,
+    "max_tokens": 400000,
+    "cost_usd": 0.0,
+    "max_cost_usd": 2.0,
+    "duration_s": 245.23,
+    "max_wall_s": 900,
+    "human_wait_s": 0
+  },
+  "integrity": {
+    "ok": true,
+    "events": 29,
+    "message": "chain intact"
+  }
+}

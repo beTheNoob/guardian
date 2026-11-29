@@ -1,0 +1,302 @@
+{
+  "run_id": "20261122-190502-b3b0",
+  "kind": "fix",
+  "trigger": "showcase",
+  "source": "/tmp/claude-0/shot/.guardian/demo/agent-team-68c461/shopkit",
+  "started_at": "2026-11-22T19:05:02.852+00:00",
+  "finished_at": "2026-11-22T19:05:34.308+00:00",
+  "status": "fixed",
+  "tone": "good",
+  "headline": "Fixed and verified",
+  "next_step": "Review and merge the pull request (or apply fix.patch).",
+  "summary": "Restored start = (page - 1) * per_page in shopkit/pagination.py. One line changed.",
+  "root_cause": "paginate() used page * per_page as the slice start; pages are 1-based.",
+  "strategy": "model",
+  "culprit": "523e7661a37a1516cde405fb20b3f79b03ee7f2a",
+  "pr_url": null,
+  "files": {
+    "patch_path": "/tmp/claude-0/shot/.guardian/runs/20261122-190502-b3b0/fix.patch"
+  },
+  "ai_summary": {
+    "model": "scripted reporter",
+    "text": "A commit that tidied the pagination offset shifted every page by one, so two tests failed. Guardian reproduced the failure, bisected it to that commit, and the agent team repaired it: the planner found the cause, the fixer made a one-line change, and the reviewer sent it back once to remove a debug print. Guardian verified the full suite and proved a new regression test fails before the fix and passes after. A person approved both the plan and the final change; the patch is ready to merge."
+  },
+  "team": [
+    {
+      "role": "planner",
+      "model": "scripted planner",
+      "endpoint": "scripted",
+      "calls": 3,
+      "input_tokens": 2700,
+      "output_tokens": 240,
+      "cost_usd": 0.0
+    },
+    {
+      "role": "fixer",
+      "model": "scripted fixer",
+      "endpoint": "scripted",
+      "calls": 6,
+      "input_tokens": 5400,
+      "output_tokens": 480,
+      "cost_usd": 0.0
+    },
+    {
+      "role": "reviewer",
+      "model": "scripted reviewer",
+      "endpoint": "scripted",
+      "calls": 5,
+      "input_tokens": 4500,
+      "output_tokens": 400,
+      "cost_usd": 0.0
+    },
+    {
+      "role": "tester",
+      "model": "scripted tester",
+      "endpoint": "scripted",
+      "calls": 2,
+      "input_tokens": 1800,
+      "output_tokens": 160,
+      "cost_usd": 0.0
+    },
+    {
+      "role": "reporter",
+      "model": "scripted reporter",
+      "endpoint": "scripted",
+      "calls": 1,
+      "input_tokens": 900,
+      "output_tokens": 80,
+      "cost_usd": 0.0
+    }
+  ],
+  "gates": [
+    "plan",
+    "publish"
+  ],
+  "phases": [
+    {
+      "name": "prepare",
+      "at": "2026-11-22T19:05:02.853+00:00",
+      "seconds": 0.0
+    },
+    {
+      "name": "reproduce",
+      "at": "2026-11-22T19:05:02.884+00:00",
+      "seconds": 0.8
+    },
+    {
+      "name": "diagnose",
+      "at": "2026-11-22T19:05:03.690+00:00",
+      "seconds": 0.4
+    },
+    {
+      "name": "plan",
+      "at": "2026-11-22T19:05:04.116+00:00",
+      "seconds": 6.5
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-22T19:05:10.576+00:00",
+      "seconds": 6.0
+    },
+    {
+      "name": "verify",
+      "at": "2026-11-22T19:05:16.592+00:00",
+      "seconds": 0.4
+    },
+    {
+      "name": "review",
+      "at": "2026-11-22T19:05:17.008+00:00",
+      "seconds": 4.2
+    },
+    {
+      "name": "fix",
+      "at": "2026-11-22T19:05:21.230+00:00",
+      "seconds": 2.8
+    },
+    {
+      "name": "verify",
+      "at": "2026-11-22T19:05:24.036+00:00",
+      "seconds": 0.4
+    },
+    {
+      "name": "review",
+      "at": "2026-11-22T19:05:24.456+00:00",
+      "seconds": 2.8
+    },
+    {
+      "name": "regression_test",
+      "at": "2026-11-22T19:05:27.271+00:00",
+      "seconds": 7.0
+    }
+  ],
+  "diagnosis": {
+    "tests": {
+      "errors": 0,
+      "failed": 2,
+      "failing": [
+        "tests/test_pagination.py::test_first_page",
+        "tests/test_pagination.py::test_last_page"
+      ],
+      "known": true,
+      "passed": 14,
+      "runner": "pytest",
+      "skipped": 0
+    },
+    "locations": [
+      "tests/test_pagination.py:7",
+      "tests/test_pagination.py:11"
+    ],
+    "flaky": [],
+    "culprit": {
+      "probes": [
+        {
+          "passed": true,
+          "sha": "f9e7970cbeabffd42523025e5adee343eccd4492",
+          "subject": "Initial shopkit release"
+        }
+      ],
+      "reason": "the suite passes on its parent f9e7970 and fails from this commit on",
+      "sha": "523e7661a37a1516cde405fb20b3f79b03ee7f2a",
+      "subject": "pagination: tidy offset calculation"
+    }
+  },
+  "plan": {
+    "root_cause": "Commit 'pagination: tidy offset calculation' changed the slice start to page * per_page, but pages are 1-based, so every page is shifted by one.",
+    "files": "shopkit/pagination.py",
+    "steps": "In paginate(), compute start = (page - 1) * per_page. Change nothing else. Confirm with tests/test_pagination.py, then the full suite.",
+    "model": "scripted planner"
+  },
+  "attempts": [
+    {
+      "strategy": "model",
+      "ok": true,
+      "status": "verified",
+      "reason": "verified by the full test suite",
+      "model": "scripted fixer"
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "approved": false,
+      "model": "scripted reviewer",
+      "comments": "shopkit/pagination.py: remove the print('DEBUG paginate', ...) line. It writes to stdout on every call in production and is not part of the fix. The offset change itself is correct."
+    },
+    {
+      "round": 2,
+      "approved": true,
+      "model": "scripted reviewer",
+      "comments": "One-line fix of the off-by-one in paginate(); the debug output is gone. Callers pass 1-based pages, so nothing else needs to change."
+    }
+  ],
+  "regression_test": {
+    "model": "scripted tester",
+    "proven": true,
+    "path": "tests/test_regression_pagination.py",
+    "explanation": "Walks every page and checks each item appears exactly once, which catches any offset error, not just the first page.",
+    "reason": "fails before the fix and passes after it",
+    "before": "0 passed, 2 failed",
+    "after": "2 passed, 0 failed",
+    "attempts": 1,
+    "saved": "/tmp/claude-0/shot/.guardian/runs/20261122-190502-b3b0/regression-test/test_regression_pagination.py",
+    "committed": false
+  },
+  "approvals": [
+    {
+      "gate": "plan",
+      "action": "Approve the repair plan",
+      "target": null,
+      "approved": true,
+      "by": "dashboard",
+      "note": "Keep it to one line in pagination.py; no refactor.",
+      "waited_s": 2.3
+    },
+    {
+      "gate": "publish",
+      "action": "Publish the verified change",
+      "target": null,
+      "approved": true,
+      "by": "dashboard",
+      "note": "Reviewed the diff and the regression test. Ship it.",
+      "waited_s": 2.0
+    }
+  ],
+  "tests": [
+    {
+      "phase": "reproduce",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "counts": "14 passed, 2 failed"
+    },
+    {
+      "phase": "reproduce_again_1",
+      "passed": false,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "counts": "14 passed, 2 failed"
+    },
+    {
+      "phase": "verify",
+      "passed": true,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "counts": "16 passed"
+    },
+    {
+      "phase": "verify",
+      "passed": true,
+      "timed_out": false,
+      "duration_s": 0.4,
+      "counts": "16 passed"
+    }
+  ],
+  "verification": [
+    {
+      "ok": true,
+      "reason": "full test suite passes (16 passed, 0 failed; no test lost or skipped)",
+      "strategy": "model",
+      "files": [
+        "shopkit/pagination.py"
+      ]
+    },
+    {
+      "ok": true,
+      "reason": "full test suite passes (16 passed, 0 failed; no test lost or skipped)",
+      "strategy": "model",
+      "files": [
+        "shopkit/pagination.py"
+      ]
+    }
+  ],
+  "actions": [],
+  "changes": [
+    {
+      "file": "shopkit/pagination.py",
+      "added": 1,
+      "removed": 1
+    }
+  ],
+  "safety": {
+    "denied": [],
+    "loops": 0,
+    "invalid_tool_calls": 0,
+    "errors": []
+  },
+  "usage": {
+    "steps": 17,
+    "max_steps": 49,
+    "tokens": 16660,
+    "max_tokens": 400000,
+    "cost_usd": 0.0,
+    "max_cost_usd": 2.0,
+    "duration_s": 31.46,
+    "max_wall_s": 900,
+    "human_wait_s": 4.3
+  },
+  "integrity": {
+    "ok": true,
+    "events": 106,
+    "message": "chain intact"
+  }
+}

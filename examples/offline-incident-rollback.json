@@ -1,0 +1,12 @@
+[
+  {"content": "Both probes return HTTP 500, so the health check and the quote endpoint are down. Reading the error logs.",
+   "tool_calls": [{"name": "get_logs", "arguments": {"grep": "ERROR|Error|Traceback|File ", "lines": 60}}]},
+  {"content": "Every request fails with KeyError: None in shopapi/pricing.py, inside quote(). The newest release went out just before the errors started. Checking what it changed.",
+   "tool_calls": [{"name": "show_commit", "arguments": {"ref": "HEAD"}}]},
+  {"content": "The hotfix replaced the guarded coupon lookup with COUPONS[coupon], which raises KeyError when there is no coupon. A restart is cheap and rules out a stuck process before I ask a human for a rollback.",
+   "tool_calls": [{"name": "run_action", "arguments": {"name": "restart", "reason": "Rule out a bad process state before rolling back."}}]},
+  {"content": "The restart did not help, as expected for a code regression. Requesting a rollback to the previous release.",
+   "tool_calls": [{"name": "run_action", "arguments": {"name": "rollback", "target": "previous", "reason": "The running release (pricing: simplify coupon lookup) raises KeyError: None on every quote and on the health check. The previous release served traffic without errors."}}]},
+  {"content": null,
+   "tool_calls": [{"name": "resolve", "arguments": {"root_cause": "Release 'pricing: simplify coupon lookup (hotfix)' changed quote() to read COUPONS[coupon] unconditionally. With no coupon the key is None, so every quote and the health check raised KeyError and returned 500.", "summary": "Rolled back to the previous release after a restart did not help. The service is healthy again.", "suspected_commit": "HEAD"}}]}
+]

@@ -1,0 +1,16 @@
+{
+  "run_id": "20261114-214716-041a",
+  "status": "fixed",
+  "summary": "Upgraded and adapted the code to the new versions. Updated shopkit/auth.py to the tinytoken 2.0.0 API: issue_session now calls tinytoken.encode({\"user\": user_id}, SECRET) and read_session calls tinytoken.decode(token, SECRET)[\"user\"]. The InvalidToken exception name is unchanged, so the tamper-rejection path still works. Full suite passes (18 passed).",
+  "root_cause": "Known vulnerabilities in pinned dependencies: tinytoken 1.0.0 -> 2.0.0 (GUARDIAN-DEMO-0001)",
+  "pr_url": null,
+  "patch_path": "/home/dhruv/guardian/.guardian/runs/20261114-214716-041a/fix.patch",
+  "steps": 6,
+  "input_tokens": 17907,
+  "output_tokens": 515,
+  "cost_usd": 0.0,
+  "duration_s": 151.26,
+  "kind": "deps",
+  "postmortem_path": null,
+  "fix_run_id": null
+}

@@ -1,0 +1,13 @@
+diff --git a/shopkit/pricing.py b/shopkit/pricing.py
+index d6a540e..9d16407 100644
+--- a/shopkit/pricing.py
++++ b/shopkit/pricing.py
+@@ -6,7 +6,7 @@ from decimal import ROUND_HALF_UP, Decimal
+ 
+ def round_money(amount: float) -> Decimal:
+     """Round to cents, halves away from zero (2.675 -> 2.68)."""
+-    return Decimal(str(amount)).quantize(Decimal("0.01"))
++    return Decimal(str(amount)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+ 
+ 
+ def apply_discount(price: float, percent: float) -> Decimal:

@@ -1,0 +1,134 @@
+{
+  "shopkit/__init__.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1927867,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "shopkit/checkout.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.192793,
+    "ast_hash": "ee6d2223a186a805e0dc6227bb88cbc5",
+    "semantic_hash": ""
+  },
+  "shopkit/csvio.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.192796,
+    "ast_hash": "50e78ea461ac7a1d81eb7ab0090e8d85",
+    "semantic_hash": ""
+  },
+  "shopkit/dates.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1927974,
+    "ast_hash": "4025ce638c0c06e6700e703bf08ca402",
+    "semantic_hash": ""
+  },
+  "shopkit/inventory.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1927984,
+    "ast_hash": "9cdce54b2a0a9251e12999f604183243",
+    "semantic_hash": ""
+  },
+  "shopkit/pagination.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1927996,
+    "ast_hash": "847dc797928cc1355508fb0a0cb8d9fa",
+    "semantic_hash": ""
+  },
+  "shopkit/pricing.py": {
+    "mtime": 1795906329.9389439,
+    "seen": 1795906330.1928005,
+    "ast_hash": "4752fc75d098dccfc0bf38e6f8a80881",
+    "semantic_hash": ""
+  },
+  "shopkit/retry.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928012,
+    "ast_hash": "300c4ebdc10941cec4bdc3b95d88a715",
+    "semantic_hash": ""
+  },
+  "shopkit/settings.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928022,
+    "ast_hash": "662870eeb5371aaa44ca5f25a9887022",
+    "semantic_hash": ""
+  },
+  "shopkit/text.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928031,
+    "ast_hash": "d5e30b1e4689d7cebbdca2e83212bd06",
+    "semantic_hash": ""
+  },
+  "tests/__init__.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928039,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "tests/test_checkout.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.192805,
+    "ast_hash": "1e2f367714524f8fb9365c7b8b60ba1e",
+    "semantic_hash": ""
+  },
+  "tests/test_csvio.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.192806,
+    "ast_hash": "1cb8fcc3b35fc9ed7cba69933aaf990e",
+    "semantic_hash": ""
+  },
+  "tests/test_dates.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.192807,
+    "ast_hash": "97dcd417e26007a8485c829e7b74388e",
+    "semantic_hash": ""
+  },
+  "tests/test_inventory.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.192808,
+    "ast_hash": "75c9c4193533831c7d530f75d6861105",
+    "semantic_hash": ""
+  },
+  "tests/test_pagination.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928086,
+    "ast_hash": "17d86bebf6c8925902ad22b0241c6eef",
+    "semantic_hash": ""
+  },
+  "tests/test_pricing.py": {
+    "mtime": 1795906329.9389439,
+    "seen": 1795906330.1928098,
+    "ast_hash": "805b3432ce603a91ba2dd3016af945e4",
+    "semantic_hash": ""
+  },
+  "tests/test_retry.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928105,
+    "ast_hash": "8668555772faeeead3689041456655a7",
+    "semantic_hash": ""
+  },
+  "tests/test_settings.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928115,
+    "ast_hash": "cee925746ecc3a417e2e37473d23e576",
+    "semantic_hash": ""
+  },
+  "tests/test_text.py": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928124,
+    "ast_hash": "6946ffd83e48a651a11346f476763f9c",
+    "semantic_hash": ""
+  },
+  "NOTES_FOR_AI.md": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928136,
+    "ast_hash": "f36bf15494e52bad439130b487f6aff4",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795906327.5109444,
+    "seen": 1795906330.1928144,
+    "ast_hash": "ec037424aab0e09f1886dc1be8f30762",
+    "semantic_hash": ""
+  }
+}
